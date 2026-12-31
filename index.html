@@ -46,11 +46,11 @@ function project(p,angle,scale){let [x,y,z]=p;let ca=Math.cos(angle),sa=Math.sin
 function draw(now){ctx.clearRect(0,0,w,h);let elapsed=opened?(now-t0)/1000:0;let bloom=opened?Math.min(1,Math.max(0,elapsed/2.5)):0;bloom=bloom*bloom*(3-2*bloom);let angle=opened?Math.sin(elapsed*.28)*.24:0;let scale=Math.min(w/360,h/430)*1.12;let list=[];
 for(const q of points){let p=q.p;if(q.stem){p=[p[0],p[1],p[2]]}let pr=project(p,angle,scale);list.push({q,x:pr[0],y:pr[1],z:pr[2],pers:pr[3]})}
 list.sort((a,b)=>b.z-a.z);
-for(const o of list){let {q,x,y,pers}=o;let appear=q.stem?1:bloom; if(!opened)appear=0;let jitter=(Math.sin(now*.0018+q.seed*19)*.5+.5);let alpha=(q.stem?.3:.24+.72*jitter)*appear;if(q.inner)alpha*=.85;let shade=q.stem?'#b92c69':(q.l===0?'#ffd5e8':q.seed>.55?'#ff3e91':'#c72b70');ctx.globalAlpha=alpha;ctx.fillStyle=shade;let size=(q.stem?7:7.8)*pers*scale;ctx.font=(q.stem?'bold ':'')+Math.max(5,size)+'px monospace';ctx.shadowColor=shade;ctx.shadowBlur=q.seed>.75?7:2;ctx.fillText(q.glyph,x,y)}
+for(const o of list){let {q,x,y,pers}=o;let appear=q.stem?1:bloom; if(!opened)appear=0;let jitter=(Math.sin(now*.0018+q.seed*19)*.5+.5);let alpha=(q.stem ? 0.3 : (0.24+0.72*jitter))*appear;if(q.inner)alpha*=.85;let shade=q.stem?'#b92c69':(q.l===0?'#ffd5e8':q.seed>.55?'#ff3e91':'#c72b70');ctx.globalAlpha=alpha;ctx.fillStyle=shade;let size=(q.stem?7:7.8)*pers*scale;ctx.font=(q.stem?'bold ':'')+Math.max(5,size)+'px monospace';ctx.shadowColor=shade;ctx.shadowBlur=q.seed>.75?7:2;ctx.fillText(q.glyph,x,y)}
 ctx.shadowBlur=0;ctx.globalAlpha=1;
 if(opened){for(let i=0;i<25;i++){let a=now*.00018+i*2.4,r=130+18*Math.sin(now*.001+i);let x=w/2+Math.cos(a)*r*scale,y=h*.49+Math.sin(a*1.2)*r*.65*scale;ctx.globalAlpha=.16+.18*Math.sin(now*.003+i)**2;ctx.fillStyle=i%3?'#ff5b9e':'#ffe6f1';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1}
 raf=requestAnimationFrame(draw)}
-function open(){opened=true;t0=performance.now();app.classList.add('open')}
+function open(){opened=true;t0=performance.now();app.classList.add('open');document.getElementById('start').disabled=true;}
 document.getElementById('start').addEventListener('click',open);document.getElementById('replay').addEventListener('click',()=>{t0=performance.now()});window.addEventListener('resize',resize);resize();
 })();
 </script></body></html>
