@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030205"><meta name="description" content="маленький цифровой сюрприз ♡">
+<title>для тебя ♡</title>
+<style>
+:root{--pink:#ff3b91;--pale:#ffd0e5;--dim:#927486}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#030205;color:var(--pale);overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 49%,#180817 0%,#09040b 37%,#020204 78%)}
+main{position:relative;width:min(100%,520px);height:100svh;min-height:540px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px;isolation:isolate}
+.noise{position:absolute;inset:0;z-index:-1;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.top{position:absolute;top:14%;font:10px/1.5 monospace;letter-spacing:4px;color:#a78a9c;opacity:.78;text-align:center;white-space:nowrap}
+.stage{position:relative;width:min(92vw,410px);height:min(56vh,440px);min-height:290px;display:grid;place-items:center;margin-top:12px}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 22px #ed167a45)}
+.center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.center button{pointer-events:auto}
+button{border:1px solid #9d426e;background:#160914d9;color:#f8c5dd;border-radius:4px;padding:15px 32px;font:11px monospace;letter-spacing:3px;cursor:pointer;box-shadow:0 0 24px #a71a6030;transition:.3s;backdrop-filter:blur(8px)}
+button:active{transform:scale(.96)}button:hover{background:#2a0d20;border-color:#e66ba4;box-shadow:0 0 32px #e52c884d}
+main.open .center button{opacity:0;pointer-events:none;transform:scale(.92)}
+.words{position:absolute;bottom:15%;text-align:center;opacity:0;transform:translateY(10px);transition:1.4s ease;color:#f0c4d9}
+main.open .words{opacity:1;transform:none}.words strong{display:block;font-size:clamp(22px,6vw,29px);font-weight:400;letter-spacing:5px;text-shadow:0 0 18px #ff5b9a55}.words small{display:block;margin-top:12px;font:10px monospace;letter-spacing:3px;color:#907486}
+.foot{position:absolute;bottom:5%;font:10px monospace;letter-spacing:4px;color:#6e596a;opacity:.8}
+#replay{position:absolute;bottom:3.3%;right:18px;border:0;background:none;box-shadow:none;padding:10px;color:#76576a;font-size:9px;letter-spacing:2px;opacity:0;pointer-events:none}
+main.open #replay{opacity:.8;pointer-events:auto}
+.scan{position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,#ffb2d0 3px,transparent 4px);mix-blend-mode:screen}
+@media(max-height:680px){.top{top:9%}.stage{height:48vh}.words{bottom:12%}.foot{bottom:3%}}
+</style></head>
+<body><main id="app"><div class="noise"></div><div class="top">— — &nbsp; маленький сюрприз &nbsp; — —</div><div class="stage"><canvas id="rose" aria-label="Роза из мерцающих пикселей"></canvas><div class="scan"></div><div class="center"><button id="open">ОТКРЫТЬ ♡</button></div></div><div class="words"><strong>для тебя ♡</strong><small>ты заслуживаешь красивого</small></div><div class="foot">tap to feel something</div><button id="replay">ЕЩЁ РАЗ ↻</button></main>
+<script>
+(()=>{
+const app=document.getElementById('app'),canvas=document.getElementById('rose'),ctx=canvas.getContext('2d');let W=360,H=390,opened=false,start=0,raf=0,particles=[];
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;make();draw(performance.now())}
+function petal(x,y,rx,ry,rot){let dx=x-180,dy=y-158,c=Math.cos(rot),s=Math.sin(rot),u=dx*c+dy*s,v=-dx*s+dy*c;let rr=Math.sqrt((u/rx)**2+(v/ry)**2);return rr<1}
+function roseMask(x,y){const cx=180,cy=164;let inside=false;const petals=[[0,-49,48,36,-.1],[39,-27,46,34,.55],[48,18,48,34,1.1],[19,49,49,35,1.8],[-29,45,49,36,2.4],[-49,5,47,35,3.1],[-34,-35,47,34,3.8],[5,-5,37,29,.7],[-7,-20,29,24,2.1],[8,17,27,22,4.1]];for(const p of petals)if(petal(x-p[0],y-p[1],p[2],p[3],p[4]))inside=true;
+let X=x-cx,Y=y-cy;let a=Math.atan2(Y,X),rad=Math.hypot(X,Y),edge=112+9*Math.sin(a*5+0.5)+5*Math.sin(a*9);if(rad<edge && y<285)inside=true;
+if(y>258&&y<325&&Math.abs(x-(180+Math.sin((y-258)/40)*4))<3)inside=true;
+return inside}
+function make(){particles=[];let step=3.1;for(let y=38;y<Math.min(H-25,345);y+=step)for(let x=W*.12;x<W*.88;x+=step){let xx=x*360/W,yy=y*390/H;if(roseMask(xx,yy)){particles.push({x,y,tx:x,ty:y,ox:W/2+(Math.random()-.5)*W*.9,oy:H*.48+(Math.random()-.5)*H*.9,delay:Math.random()*1.8,phase:Math.random()*6.28,size:Math.random()*1.1+.65,bright:Math.random()});}}}
+function draw(t){ctx.clearRect(0,0,W,H);let elapsed=opened?(t-start)/1000:0;for(const p of particles){let q=opened?Math.max(0,Math.min(1,(elapsed-p.delay)/2.3)):0;q=q*q*(3-2*q);let x=p.ox+(p.tx-p.ox)*q,y=p.oy+(p.ty-p.oy)*q;let shimmer=.55+.45*Math.sin(t*.004+p.phase);let flick=opened&&elapsed>7&&Math.sin(t*.0013+p.phase)>0.994?0.12:1;ctx.globalAlpha=(opened?(.15+.8*q)*shimmer:0)*flick;ctx.fillStyle=p.bright>.35?'#ff3b91':'#ffd5e8';let sz=p.size*(.7+shimmer*.45);ctx.fillRect(x,y,sz,sz);if(p.bright>.91&&q>.5){ctx.globalAlpha=.22*shimmer;ctx.fillStyle='#ff80b8';ctx.fillRect(x-2,y,sz+4,1)}}
+if(opened){for(let i=0;i<34;i++){let a=t*.00025+i*2.399,r=120+18*Math.sin(t*.001+i);let x=W/2+Math.cos(a)*r*(W/360),y=H*.43+Math.sin(a*1.17)*r*.82*(H/390);ctx.globalAlpha=.12+.22*(.5+.5*Math.sin(t*.003+i));ctx.fillStyle=i%3?'#ff5aa3':'#fff0f7';ctx.fillRect(x,y,1.3,1.3)}}ctx.globalAlpha=1;raf=requestAnimationFrame(draw)}
+function open(){if(opened){start=performance.now();return}opened=true;start=performance.now();app.classList.add('open');cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+document.getElementById('open').addEventListener('click',open);document.getElementById('replay').addEventListener('click',()=>{start=performance.now();});window.addEventListener('resize',resize);resize();
+})();
+</script></body></html>
