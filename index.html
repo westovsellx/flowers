@@ -2,44 +2,55 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#030205"><meta name="description" content="маленький цифровой сюрприз ♡">
-<title>для тебя ♡</title>
+<meta name="theme-color" content="#020203"><title>для тебя ♡</title>
 <style>
-:root{--pink:#ff3b91;--pale:#ffd0e5;--dim:#927486}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#030205;color:var(--pale);overflow:hidden}
-body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 49%,#180817 0%,#09040b 37%,#020204 78%)}
-main{position:relative;width:min(100%,520px);height:100svh;min-height:540px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px;isolation:isolate}
-.noise{position:absolute;inset:0;z-index:-1;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
-.top{position:absolute;top:14%;font:10px/1.5 monospace;letter-spacing:4px;color:#a78a9c;opacity:.78;text-align:center;white-space:nowrap}
-.stage{position:relative;width:min(92vw,410px);height:min(56vh,440px);min-height:290px;display:grid;place-items:center;margin-top:12px}
-canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 22px #ed167a45)}
-.center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.center button{pointer-events:auto}
-button{border:1px solid #9d426e;background:#160914d9;color:#f8c5dd;border-radius:4px;padding:15px 32px;font:11px monospace;letter-spacing:3px;cursor:pointer;box-shadow:0 0 24px #a71a6030;transition:.3s;backdrop-filter:blur(8px)}
-button:active{transform:scale(.96)}button:hover{background:#2a0d20;border-color:#e66ba4;box-shadow:0 0 32px #e52c884d}
-main.open .center button{opacity:0;pointer-events:none;transform:scale(.92)}
-.words{position:absolute;bottom:15%;text-align:center;opacity:0;transform:translateY(10px);transition:1.4s ease;color:#f0c4d9}
-main.open .words{opacity:1;transform:none}.words strong{display:block;font-size:clamp(22px,6vw,29px);font-weight:400;letter-spacing:5px;text-shadow:0 0 18px #ff5b9a55}.words small{display:block;margin-top:12px;font:10px monospace;letter-spacing:3px;color:#907486}
-.foot{position:absolute;bottom:5%;font:10px monospace;letter-spacing:4px;color:#6e596a;opacity:.8}
-#replay{position:absolute;bottom:3.3%;right:18px;border:0;background:none;box-shadow:none;padding:10px;color:#76576a;font-size:9px;letter-spacing:2px;opacity:0;pointer-events:none}
-main.open #replay{opacity:.8;pointer-events:auto}
-.scan{position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 2px,#ffb2d0 3px,transparent 4px);mix-blend-mode:screen}
-@media(max-height:680px){.top{top:9%}.stage{height:48vh}.words{bottom:12%}.foot{bottom:3%}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020203;color:#e9c8d8}
+body{background:radial-gradient(ellipse at 50% 48%,#100711 0,#050407 44%,#020203 78%);font-family:Georgia,serif}
+main{position:relative;width:min(100%,520px);height:100svh;min-height:560px;margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.top{position:absolute;top:15%;font:10px monospace;letter-spacing:5px;color:#8f7888}
+#scene{position:absolute;top:23%;width:min(94vw,440px);height:min(57vh,470px);overflow:visible}
+canvas{width:100%;height:100%;display:block}
+.message{position:absolute;bottom:15%;text-align:center;opacity:0;transform:translateY(12px);transition:opacity 1.5s,transform 1.5s;color:#e8c1d4}
+.message strong{font-size:clamp(23px,6vw,30px);font-weight:400;letter-spacing:5px;text-shadow:0 0 15px #e54a91}
+.message small{display:block;margin-top:12px;color:#8c7585;font:10px monospace;letter-spacing:3px}
+main.open .message{opacity:1;transform:none}
+#start{position:absolute;bottom:30%;border:1px solid #8e3b67;background:#120912;color:#eac3d7;padding:15px 32px;font:11px monospace;letter-spacing:3px;border-radius:3px;box-shadow:0 0 24px #a71a6030;transition:.5s;cursor:pointer}
+main.open #start{opacity:0;pointer-events:none;transform:scale(.9)}
+.foot{position:absolute;bottom:5%;font:10px monospace;letter-spacing:4px;color:#615260}
+#replay{position:absolute;bottom:2.5%;right:18px;border:0;background:none;color:#756174;font:9px monospace;letter-spacing:2px;opacity:0;cursor:pointer}
+main.open #replay{opacity:.7}
+@media(max-height:700px){.top{top:9%}#scene{top:18%;height:54vh}.message{bottom:12%}#start{bottom:26%}}
 </style></head>
-<body><main id="app"><div class="noise"></div><div class="top">— — &nbsp; маленький сюрприз &nbsp; — —</div><div class="stage"><canvas id="rose" aria-label="Роза из мерцающих пикселей"></canvas><div class="scan"></div><div class="center"><button id="open">ОТКРЫТЬ ♡</button></div></div><div class="words"><strong>для тебя ♡</strong><small>ты заслуживаешь красивого</small></div><div class="foot">tap to feel something</div><button id="replay">ЕЩЁ РАЗ ↻</button></main>
+<body><main id="app"><div class="top">— — &nbsp; маленький сюрприз &nbsp; — —</div><div id="scene"><canvas id="c"></canvas></div><button id="start">ОТКРЫТЬ ♡</button><div class="message"><strong>для тебя ♡</strong><small>ты заслуживаешь красивого</small></div><div class="foot">tap to feel something</div><button id="replay">ЕЩЁ РАЗ ↻</button></main>
 <script>
-(()=>{
-const app=document.getElementById('app'),canvas=document.getElementById('rose'),ctx=canvas.getContext('2d');let W=360,H=390,opened=false,start=0,raf=0,particles=[];
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;make();draw(performance.now())}
-function petal(x,y,rx,ry,rot){let dx=x-180,dy=y-158,c=Math.cos(rot),s=Math.sin(rot),u=dx*c+dy*s,v=-dx*s+dy*c;let rr=Math.sqrt((u/rx)**2+(v/ry)**2);return rr<1}
-function roseMask(x,y){const cx=180,cy=164;let inside=false;const petals=[[0,-49,48,36,-.1],[39,-27,46,34,.55],[48,18,48,34,1.1],[19,49,49,35,1.8],[-29,45,49,36,2.4],[-49,5,47,35,3.1],[-34,-35,47,34,3.8],[5,-5,37,29,.7],[-7,-20,29,24,2.1],[8,17,27,22,4.1]];for(const p of petals)if(petal(x-p[0],y-p[1],p[2],p[3],p[4]))inside=true;
-let X=x-cx,Y=y-cy;let a=Math.atan2(Y,X),rad=Math.hypot(X,Y),edge=112+9*Math.sin(a*5+0.5)+5*Math.sin(a*9);if(rad<edge && y<285)inside=true;
-if(y>258&&y<325&&Math.abs(x-(180+Math.sin((y-258)/40)*4))<3)inside=true;
-return inside}
-function make(){particles=[];let step=3.1;for(let y=38;y<Math.min(H-25,345);y+=step)for(let x=W*.12;x<W*.88;x+=step){let xx=x*360/W,yy=y*390/H;if(roseMask(xx,yy)){particles.push({x,y,tx:x,ty:y,ox:W/2+(Math.random()-.5)*W*.9,oy:H*.48+(Math.random()-.5)*H*.9,delay:Math.random()*1.8,phase:Math.random()*6.28,size:Math.random()*1.1+.65,bright:Math.random()});}}}
-function draw(t){ctx.clearRect(0,0,W,H);let elapsed=opened?(t-start)/1000:0;for(const p of particles){let q=opened?Math.max(0,Math.min(1,(elapsed-p.delay)/2.3)):0;q=q*q*(3-2*q);let x=p.ox+(p.tx-p.ox)*q,y=p.oy+(p.ty-p.oy)*q;let shimmer=.55+.45*Math.sin(t*.004+p.phase);let flick=opened&&elapsed>7&&Math.sin(t*.0013+p.phase)>0.994?0.12:1;ctx.globalAlpha=(opened?(.15+.8*q)*shimmer:0)*flick;ctx.fillStyle=p.bright>.35?'#ff3b91':'#ffd5e8';let sz=p.size*(.7+shimmer*.45);ctx.fillRect(x,y,sz,sz);if(p.bright>.91&&q>.5){ctx.globalAlpha=.22*shimmer;ctx.fillStyle='#ff80b8';ctx.fillRect(x-2,y,sz+4,1)}}
-if(opened){for(let i=0;i<34;i++){let a=t*.00025+i*2.399,r=120+18*Math.sin(t*.001+i);let x=W/2+Math.cos(a)*r*(W/360),y=H*.43+Math.sin(a*1.17)*r*.82*(H/390);ctx.globalAlpha=.12+.22*(.5+.5*Math.sin(t*.003+i));ctx.fillStyle=i%3?'#ff5aa3':'#fff0f7';ctx.fillRect(x,y,1.3,1.3)}}ctx.globalAlpha=1;raf=requestAnimationFrame(draw)}
-function open(){if(opened){start=performance.now();return}opened=true;start=performance.now();app.classList.add('open');cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
-document.getElementById('open').addEventListener('click',open);document.getElementById('replay').addEventListener('click',()=>{start=performance.now();});window.addEventListener('resize',resize);resize();
+(()=>{const app=document.getElementById('app'),c=document.getElementById('c'),ctx=c.getContext('2d');let w=360,h=430,dpr=1,opened=false,t0=0,raf=0,points=[];
+const glyphs=['д','л','я','т','е','б','я','*','·','♡','/'];
+function resize(){const r=c.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);c.width=r.width*dpr;c.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);w=r.width;h=r.height;build();if(!raf)raf=requestAnimationFrame(draw)}
+// Layered, cupped petals. Each petal is a curved 3-D surface, not a flat flower silhouette.
+function petalPoint(layer,index,u,v){const count=[5,7,9,11][layer],a=index* Math.PI*2/count+(layer%2)*.24;
+const spread=[.76,.91,1.08,1.22][layer],rad=[10,24,43,60][layer];
+const width=Math.sin(Math.PI*v)**.78*[24,31,38,43][layer];
+const along=(v-.48)*[55,67,79,91][layer];
+const side=(u-.5)*2*width;
+const ca=Math.cos(a),sa=Math.sin(a);
+const x=ca*(rad+along)-sa*side;
+const y=sa*(rad+along)+ca*side;
+const cup= Math.sin(Math.PI*v)*17 + (u-.5)**2*24;
+const z= [34,20,5,-12][layer]+cup+Math.sin(u*Math.PI)*8;
+return [x*spread,y*spread,z];}
+function build(){points=[];for(let l=0;l<4;l++){let count=[5,7,9,11][l];for(let k=0;k<count;k++){for(let j=1;j<16;j++){let v=j/16;for(let i=0;i<13;i++){let u=i/12;let p=petalPoint(l,k,u,v);points.push({p,l,k,u,v,seed:Math.random(),glyph:glyphs[Math.floor(Math.random()*glyphs.length)]});}}}}}
+// little inner spiral and sepals/stem
+for(let i=0;i<140;i++){let a=i*2.399,r=3+i*.16;points.push({p:[Math.cos(a)*r,Math.sin(a)*r,40+i*.015],l:0,u:.5,v:.5,seed:Math.random(),glyph:i%5?'·':'*',inner:true})}
+for(let i=0;i<95;i++){let y=65+i*1.25;let x=Math.sin(i*.07)*4;points.push({p:[x,y, -22-i*.08],l:4,u:.5,v:.5,seed:Math.random(),glyph:i%7?'|':'/',stem:true})}}
+function project(p,angle,scale){let [x,y,z]=p;let ca=Math.cos(angle),sa=Math.sin(angle);let X=x*ca-z*sa*.22,Y=y,Z=x*sa*.22+z*ca;let perspective=330/(330+Z);return [w/2+X*perspective*scale,h*.49+Y*perspective*scale, Z,perspective]}
+function draw(now){ctx.clearRect(0,0,w,h);let elapsed=opened?(now-t0)/1000:0;let bloom=opened?Math.min(1,Math.max(0,elapsed/2.5)):0;bloom=bloom*bloom*(3-2*bloom);let angle=opened?Math.sin(elapsed*.28)*.24:0;let scale=Math.min(w/360,h/430)*1.12;let list=[];
+for(const q of points){let p=q.p;if(q.stem){p=[p[0],p[1],p[2]]}let pr=project(p,angle,scale);list.push({q,x:pr[0],y:pr[1],z:pr[2],pers:pr[3]})}
+list.sort((a,b)=>b.z-a.z);
+for(const o of list){let {q,x,y,pers}=o;let appear=q.stem?1:bloom; if(!opened)appear=0;let jitter=(Math.sin(now*.0018+q.seed*19)*.5+.5);let alpha=(q.stem?.3:.24+.72*jitter)*appear;if(q.inner)alpha*=.85;let shade=q.stem?'#b92c69':(q.l===0?'#ffd5e8':q.seed>.55?'#ff3e91':'#c72b70');ctx.globalAlpha=alpha;ctx.fillStyle=shade;let size=(q.stem?7:7.8)*pers*scale;ctx.font=(q.stem?'bold ':'')+Math.max(5,size)+'px monospace';ctx.shadowColor=shade;ctx.shadowBlur=q.seed>.75?7:2;ctx.fillText(q.glyph,x,y)}
+ctx.shadowBlur=0;ctx.globalAlpha=1;
+if(opened){for(let i=0;i<25;i++){let a=now*.00018+i*2.4,r=130+18*Math.sin(now*.001+i);let x=w/2+Math.cos(a)*r*scale,y=h*.49+Math.sin(a*1.2)*r*.65*scale;ctx.globalAlpha=.16+.18*Math.sin(now*.003+i)**2;ctx.fillStyle=i%3?'#ff5b9e':'#ffe6f1';ctx.fillRect(x,y,1.5,1.5)}ctx.globalAlpha=1}
+raf=requestAnimationFrame(draw)}
+function open(){opened=true;t0=performance.now();app.classList.add('open')}
+document.getElementById('start').addEventListener('click',open);document.getElementById('replay').addEventListener('click',()=>{t0=performance.now()});window.addEventListener('resize',resize);resize();
 })();
 </script></body></html>
